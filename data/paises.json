@@ -1,0 +1,262 @@
+[
+  {
+    "slug": "espana", "nombre": "España", "de": "en España", "locale": "es-ES", "moneda": "EUR",
+    "id": "NIF", "impuesto": "IVA",
+    "tasas": [[21, "21 % (general)"], [10, "10 % (reducido)"], [4, "4 % (superreducido)"], [7, "7 % IGIC (Canarias)"], [0, "0 % (exento)"]],
+    "retenciones": [[0, "Sin retención"], [15, "IRPF 15 % (profesionales)"], [7, "IRPF 7 % (nuevos autónomos)"]],
+    "retDefecto": 15,
+    "ejemplo": {"eNom": "Laura Gómez Ruiz", "eId": "12345678Z", "eDir": "C/ Mayor 12, 08001 Barcelona", "cNom": "Estudio Norte S.L.", "cId": "B12345678", "cDir": "Av. Diagonal 400, 08037 Barcelona", "lineas": [["Diseño de logotipo", 1, 450], ["Adaptación a redes sociales", 3, 60]], "pago": "Transferencia a ES00 0000 0000 0000 0000 0000"},
+    "legal": "En España una factura en PDF sigue siendo válida si incluye todos los datos obligatorios. El sistema Verifactu, que obliga a usar programas de facturación adaptados, se ha aplazado: la fecha para sociedades y autónomos es el 6 de octubre de 2028 (Real Decreto-ley 43/2026). La factura electrónica obligatoria entre empresas llega en octubre de 2027 para quien factura más de 8 millones y en octubre de 2028 para el resto.",
+    "intro": "Genera una factura con IVA y retención de IRPF para autónomos y empresas en España. Elige el tipo de IVA (21, 10 o 4 %), o el IGIC si facturas desde Canarias, y aplica la retención del 15 % o del 7 % cuando facturas a una empresa o a otro profesional.",
+    "faq": [
+      ["¿Cuándo aplico retención de IRPF?", "Los profesionales que facturan a empresas o a otros autónomos aplican normalmente un 15 %. Durante el año de alta y los dos siguientes se puede aplicar un 7 %. A un particular no se le aplica retención."],
+      ["¿Qué datos debe llevar la factura?", "Número correlativo, fecha, nombre y NIF de quien emite y de quien recibe, domicilios, descripción de los conceptos, base imponible, tipo y cuota de IVA, retención si corresponde y total."],
+      ["¿Y si facturo desde Canarias?", "En Canarias no se aplica IVA sino IGIC, cuyo tipo general es el 7 %. Ceuta y Melilla tienen su propio impuesto, el IPSI."]
+    ],
+    "fuentes": [["Agencia Tributaria", "https://sede.agenciatributaria.gob.es/"], ["BOE · Real Decreto-ley 43/2026", "https://www.boe.es/"]],
+    "revisado": "2026-12-21"
+  },
+  {
+    "slug": "mexico", "nombre": "México", "de": "en México", "locale": "es-MX", "moneda": "MXN",
+    "id": "RFC", "impuesto": "IVA",
+    "tasas": [[16, "16 % (general)"], [0, "0 % (tasa cero)"]],
+    "retenciones": [[0, "Sin retención de ISR"], [10, "ISR 10 % (honorarios o arrendamiento a persona moral)"], [1.25, "ISR 1.25 % (RESICO persona física)"]],
+    "retDefecto": 10,
+    "retIva": {"pct": 66.6667, "label": "Retener dos terceras partes del IVA (persona física a persona moral)", "defecto": true},
+    "ejemplo": {"eNom": "Andrea López Ruiz", "eId": "LORA850101AB1", "eDir": "Av. Reforma 222, Juárez, 06600 CDMX", "cNom": "Consultores del Norte S.A. de C.V.", "cId": "CNO100101AA1", "cDir": "Calz. del Valle 400, 66220 San Pedro Garza García, N.L.", "lineas": [["Asesoría fiscal mensual", 1, 10000]], "pago": "Transferencia SPEI a CLABE 000000000000000000"},
+    "legal": "En México la factura con validez fiscal es el CFDI 4.0, que debe timbrar un proveedor autorizado (PAC) o el servicio gratuito del SAT. Esta herramienta sirve para preparar una cotización o prefactura y comprobar los importes antes de timbrar.",
+    "intro": "Calcula una factura de honorarios en México con IVA del 16 %, retención de ISR y retención de IVA. Cuando una persona física presta servicios profesionales a una persona moral, la empresa retiene el 10 % de ISR y dos terceras partes del IVA trasladado.",
+    "faq": [
+      ["¿Cuánto me retienen si facturo a una empresa?", "Por honorarios o arrendamiento a una persona moral, el 10 % de ISR sobre el subtotal y dos terceras partes del IVA, que con IVA al 16 % equivale al 10.6667 % del subtotal. En RESICO la retención de ISR es del 1.25 %."],
+      ["¿Este documento es un CFDI?", "No. Es una vista previa con los cálculos. La factura fiscal se emite como CFDI 4.0 timbrado en el portal del SAT o con un PAC."],
+      ["¿Y si facturo a una persona física?", "Una persona física que no es empresa normalmente no retiene ISR ni IVA. Elige «Sin retención de ISR» y desmarca la retención de IVA."]
+    ],
+    "fuentes": [["SAT", "https://www.sat.gob.mx/"]],
+    "revisado": "2026-12-21"
+  },
+  {
+    "slug": "argentina", "nombre": "Argentina", "de": "en Argentina", "locale": "es-AR", "moneda": "ARS",
+    "id": "CUIT", "impuesto": "IVA",
+    "tasas": [[21, "21 % (general)"], [10.5, "10,5 % (reducida)"], [27, "27 % (servicios públicos a responsables inscriptos)"], [0, "Sin IVA (monotributo, factura C)"]],
+    "retenciones": [[0, "Sin retención"]],
+    "retDefecto": 0,
+    "ejemplo": {"eNom": "Martín Pereyra", "eId": "20-12345678-3", "eDir": "Av. Corrientes 1234, CABA", "cNom": "Distribuidora Sur S.A.", "cId": "30-71234567-8", "cDir": "Calle 50 nº 700, La Plata, Buenos Aires", "lineas": [["Mantenimiento web mensual", 1, 180000], ["Horas de soporte", 4, 25000]], "pago": "Transferencia a CBU 0000000000000000000000"},
+    "legal": "En Argentina los comprobantes deben emitirse de forma electrónica a través de ARCA (ex AFIP), que les asigna un CAE. Esta herramienta sirve para preparar un presupuesto o revisar importes; el comprobante válido se emite en ARCA o con un sistema autorizado.",
+    "intro": "Prepara una factura con IVA para Argentina. Los responsables inscriptos emiten factura A a otros inscriptos y factura B a consumidores finales, con IVA del 21 % o del 10,5 %. Los monotributistas emiten factura C, sin IVA discriminado.",
+    "faq": [
+      ["¿Qué tipo de factura emito?", "Si eres responsable inscripto, factura A a otro responsable inscripto y factura B a consumidores finales o monotributistas. Si eres monotributista, siempre factura C."],
+      ["¿Qué alícuota de IVA uso?", "La general es el 21 %. Algunos bienes, como ciertos alimentos o bienes de capital, van al 10,5 %, y algunos servicios públicos a responsables inscriptos, al 27 %."],
+      ["¿Puedo entregar este PDF como factura?", "No. En Argentina el comprobante válido es el electrónico emitido en ARCA con su CAE. Usa este documento como presupuesto."]
+    ],
+    "fuentes": [["ARCA", "https://www.arca.gob.ar/"]],
+    "revisado": "2026-12-21"
+  },
+  {
+    "slug": "colombia", "nombre": "Colombia", "de": "en Colombia", "locale": "es-CO", "moneda": "COP",
+    "id": "NIT", "impuesto": "IVA",
+    "tasas": [[19, "19 % (general)"], [5, "5 % (diferencial)"], [0, "0 % (excluido o exento)"]],
+    "retenciones": [[0, "Sin retención en la fuente"], [10, "Retefuente 10 % (honorarios persona natural)"], [11, "Retefuente 11 % (honorarios persona jurídica o más de 3.300 UVT)"]],
+    "retDefecto": 10,
+    "retIva": {"pct": 15, "label": "Aplicar ReteIVA (15 % del IVA, si el cliente es agente retenedor)", "defecto": false},
+    "ejemplo": {"eNom": "Camila Restrepo Gómez", "eId": "1.020.345.678-9", "eDir": "Cra. 43A #1-50, Medellín", "cNom": "Soluciones Andinas S.A.S.", "cId": "901.234.567-1", "cDir": "Calle 93 #11-20, Bogotá", "lineas": [["Consultoría en marketing digital", 1, 3500000]], "pago": "Transferencia a cuenta de ahorros 000-000000-00"},
+    "legal": "En Colombia quien está obligado a facturar debe emitir factura electrónica de venta validada por la DIAN. Las personas naturales no obligadas a facturar suelen cobrar con una cuenta de cobro. Esta herramienta sirve para preparar una cuenta de cobro, una cotización o revisar importes.",
+    "intro": "Calcula una factura o cuenta de cobro en Colombia con IVA del 19 %, retención en la fuente por honorarios y ReteIVA. Por honorarios a personas naturales la retención es del 10 %, y del 11 % si el contrato o los pagos del año superan 3.300 UVT o si cobra una persona jurídica.",
+    "faq": [
+      ["¿Cuánto me retienen por honorarios?", "Un 10 % si eres persona natural y tus contratos o pagos con ese cliente en el año no superan 3.300 UVT. Un 11 % si los superan o si eres persona jurídica."],
+      ["¿Qué es una cuenta de cobro?", "Es el documento con el que una persona natural no obligada a facturar cobra por sus servicios. Lleva los datos de las dos partes, el concepto, el valor y la forma de pago."],
+      ["¿Este documento reemplaza la factura electrónica?", "No. Si estás obligado a facturar, debes emitir la factura electrónica validada por la DIAN."]
+    ],
+    "fuentes": [["DIAN", "https://www.dian.gov.co/"]],
+    "revisado": "2026-12-21"
+  },
+  {
+    "slug": "chile", "nombre": "Chile", "de": "en Chile", "locale": "es-CL", "moneda": "CLP",
+    "id": "RUT", "impuesto": "IVA",
+    "tasas": [[19, "19 % (general)"], [0, "Exento de IVA"]],
+    "retenciones": [[0, "Sin retención"], [15.25, "Boleta de honorarios 15,25 % (2026)"]],
+    "retDefecto": 0,
+    "ejemplo": {"eNom": "Javiera Muñoz Soto", "eId": "12.345.678-5", "eDir": "Av. Providencia 1234, Providencia, Santiago", "cNom": "Comercial Pacífico SpA", "cId": "76.123.456-7", "cDir": "Av. Apoquindo 3000, Las Condes, Santiago", "lineas": [["Desarrollo de sitio web", 1, 850000]], "pago": "Transferencia a cuenta corriente 00000000"},
+    "legal": "En Chile las facturas y boletas se emiten electrónicamente en el SII o con un sistema autorizado. La boleta de honorarios electrónica aplica una retención del 15,25 % en 2026, que sube al 16 % en 2027 y al 17 % en 2028. Esta herramienta sirve para cotizar y revisar importes.",
+    "intro": "Calcula una factura con IVA del 19 % o una boleta de honorarios con su retención en Chile. Si trabajas a honorarios, elige la retención del 15,25 % y verás el monto bruto, lo que se retiene y el líquido que recibes.",
+    "faq": [
+      ["¿Cuánto se retiene en la boleta de honorarios en 2026?", "Un 15,25 % del monto bruto. La tasa sube cada año: 16 % en 2027 y 17 % en 2028."],
+      ["¿La boleta de honorarios lleva IVA?", "No. Los servicios profesionales a honorarios no llevan IVA; llevan retención. Si emites factura afecta, se aplica IVA del 19 %."],
+      ["¿Este documento es válido ante el SII?", "No. La factura o boleta válida se emite electrónicamente en el SII. Usa este documento como cotización."]
+    ],
+    "fuentes": [["SII · Boletas de honorarios", "https://www.sii.cl/destacados/boletas_honorarios/"]],
+    "revisado": "2026-12-21"
+  },
+  {
+    "slug": "peru", "nombre": "Perú", "de": "en Perú", "locale": "es-PE", "moneda": "PEN",
+    "id": "RUC", "impuesto": "IGV",
+    "tasas": [[18, "18 % (IGV + IPM)"], [0, "0 % (exonerado o inafecto)"]],
+    "retenciones": [[0, "Sin retención"], [8, "Renta de 4ta categoría 8 % (recibo por honorarios)"]],
+    "retDefecto": 0,
+    "umbralRet": 1500,
+    "ejemplo": {"eNom": "Lucía Quispe Mamani", "eId": "10456789012", "eDir": "Av. Larco 345, Miraflores, Lima", "cNom": "Inversiones del Sur S.A.C.", "cId": "20512345678", "cDir": "Av. Javier Prado Este 4200, Surco, Lima", "lineas": [["Servicio de diseño gráfico", 1, 2500]], "pago": "Transferencia a cuenta 000-0000000000"},
+    "legal": "En Perú los comprobantes de pago se emiten electrónicamente ante la SUNAT: factura electrónica para operaciones con IGV y recibo por honorarios electrónico para trabajadores independientes. Esta herramienta sirve para cotizar y revisar importes.",
+    "intro": "Calcula una factura con IGV del 18 % o un recibo por honorarios con la retención del 8 % en Perú. La retención de cuarta categoría solo se aplica cuando el recibo supera S/ 1.500 y el cliente es agente de retención; la calculadora lo comprueba sola.",
+    "faq": [
+      ["¿Cuándo me retienen el 8 %?", "Cuando emites un recibo por honorarios por más de S/ 1.500 a una empresa o entidad que es agente de retención, salvo que tengas la suspensión de retenciones aprobada por la SUNAT."],
+      ["¿El recibo por honorarios lleva IGV?", "No. Los servicios de cuarta categoría no llevan IGV; elige 0 % si usas la opción de recibo por honorarios."],
+      ["¿Qué es el 18 %?", "Es la suma del IGV y del Impuesto de Promoción Municipal. En la factura se muestra como un 18 % total."]
+    ],
+    "fuentes": [["SUNAT · Trabajador independiente", "https://personas.sunat.gob.pe/trabajador-independiente/declaracion-pago"]],
+    "revisado": "2026-12-21"
+  },
+  {
+    "slug": "ecuador", "nombre": "Ecuador", "de": "en Ecuador", "locale": "es-EC", "moneda": "USD",
+    "id": "RUC", "impuesto": "IVA",
+    "tasas": [[15, "15 % (general)"], [5, "5 % (materiales de construcción)"], [0, "0 %"]],
+    "retenciones": [[0, "Sin retención"]],
+    "retDefecto": 0,
+    "ejemplo": {"eNom": "Daniela Andrade Vera", "eId": "1712345678001", "eDir": "Av. Amazonas N24-03, Quito", "cNom": "Importadora Costa S.A.", "cId": "0991234567001", "cDir": "Av. 9 de Octubre 100, Guayaquil", "lineas": [["Auditoría de redes sociales", 1, 600], ["Informe mensual", 2, 150]], "pago": "Transferencia a cuenta 0000000000"},
+    "legal": "En Ecuador los comprobantes de venta se emiten de forma electrónica y autorizada por el SRI. La tarifa general del IVA sigue en el 15 % mientras no se cambie por decreto. Esta herramienta sirve para cotizar y revisar importes.",
+    "intro": "Prepara una factura con IVA del 15 % para Ecuador. La tarifa general subió del 12 % al 15 % en abril de 2024 y el SRI confirmó que se mantiene en 2026; algunos bienes van al 5 % o al 0 %.",
+    "faq": [
+      ["¿El IVA es del 13 % o del 15 %?", "Del 15 %. La ley permite al presidente bajarlo al 13 % por decreto, pero no se ha hecho, así que el SRI mantiene el 15 %."],
+      ["¿Qué bienes tienen tarifa 0 %?", "Entre otros, muchos alimentos básicos, medicinas y servicios de salud y educación. Revisa la lista del SRI para tu caso."],
+      ["¿Puedo usar este documento como factura?", "No. La factura válida es el comprobante electrónico autorizado por el SRI."]
+    ],
+    "fuentes": [["SRI", "https://www.sri.gob.ec/"]],
+    "revisado": "2026-12-21"
+  },
+  {
+    "slug": "uruguay", "nombre": "Uruguay", "de": "en Uruguay", "locale": "es-UY", "moneda": "UYU",
+    "id": "RUT", "impuesto": "IVA",
+    "tasas": [[22, "22 % (básica)"], [10, "10 % (mínima)"], [0, "Exento"]],
+    "retenciones": [[0, "Sin retención"]],
+    "retDefecto": 0,
+    "ejemplo": {"eNom": "Sofía Rodríguez", "eId": "210000000011", "eDir": "Av. 18 de Julio 1234, Montevideo", "cNom": "Logística Oriental S.A.", "cId": "214000000019", "cDir": "Rambla República de México 5500, Montevideo", "lineas": [["Consultoría de procesos", 10, 2400]], "pago": "Transferencia a cuenta 0000000"},
+    "legal": "En Uruguay los comprobantes se emiten como CFE (comprobante fiscal electrónico) ante la DGI. Esta herramienta sirve para preparar presupuestos y revisar importes.",
+    "intro": "Calcula una factura con IVA para Uruguay, con la tasa básica del 22 % o la mínima del 10 % para alimentos, medicamentos, hotelería y salud.",
+    "faq": [
+      ["¿Qué tasa de IVA uso?", "La básica es el 22 %. La mínima del 10 % se aplica a alimentos de la canasta, medicamentos, hotelería y algunos servicios de salud."],
+      ["¿Qué es un CFE?", "Es el comprobante fiscal electrónico, el formato obligatorio de las facturas en Uruguay."],
+      ["¿Hay reducción de IVA por pagar con tarjeta?", "Sí, existen reducciones para algunos servicios pagados con medios electrónicos, con plazos que el gobierno va prorrogando. Revisa la DGI antes de aplicarlas."]
+    ],
+    "fuentes": [["DGI Uruguay", "https://www.gub.uy/direccion-general-impositiva/"]],
+    "revisado": "2026-12-21"
+  },
+  {
+    "slug": "paraguay", "nombre": "Paraguay", "de": "en Paraguay", "locale": "es-PY", "moneda": "PYG",
+    "id": "RUC", "impuesto": "IVA",
+    "tasas": [[10, "10 % (general)"], [5, "5 % (reducida)"], [0, "Exento"]],
+    "retenciones": [[0, "Sin retención"]],
+    "retDefecto": 0,
+    "ejemplo": {"eNom": "Diego Benítez", "eId": "4567890-1", "eDir": "Av. Mariscal López 1234, Asunción", "cNom": "Agroexport S.A.", "cId": "80012345-6", "cDir": "Ruta PY02 km 20, Capiatá", "lineas": [["Diseño de catálogo", 1, 3500000]], "pago": "Transferencia a cuenta 000000000"},
+    "legal": "En Paraguay las facturas se emiten con timbrado autorizado o como factura electrónica a través de SIFEN, de la DNIT, que se va haciendo obligatoria por grupos. Esta herramienta sirve para presupuestar y revisar importes.",
+    "intro": "Prepara una factura con IVA del 10 % o del 5 % para Paraguay. La tasa reducida del 5 % se aplica, entre otros, a algunos productos de la canasta básica, medicamentos y alquileres de vivienda.",
+    "faq": [
+      ["¿Qué tasa de IVA uso?", "La general es el 10 %. Algunos bienes y servicios, como productos de la canasta básica, medicamentos o el alquiler de vivienda, van al 5 %."],
+      ["¿Qué es SIFEN?", "Es el sistema de facturación electrónica de Paraguay, gestionado por la DNIT. Se incorpora por grupos de contribuyentes."],
+      ["¿Este documento sirve como factura?", "No. La factura válida necesita timbrado o emitirse por SIFEN."]
+    ],
+    "fuentes": [["DNIT Paraguay", "https://www.dnit.gov.py/"]],
+    "revisado": "2026-12-21"
+  },
+  {
+    "slug": "bolivia", "nombre": "Bolivia", "de": "en Bolivia", "locale": "es-BO", "moneda": "BOB",
+    "id": "NIT", "impuesto": "IVA",
+    "tasas": [[13, "13 % (incluido en el precio)"], [0, "Sin IVA"]],
+    "retenciones": [[0, "Sin retención"]],
+    "retDefecto": 0,
+    "incluido": true,
+    "ejemplo": {"eNom": "Carla Mendoza Rojas", "eId": "1234567011", "eDir": "Av. 6 de Agosto 2500, La Paz", "cNom": "Servicios Integrales SRL", "cId": "102345028", "cDir": "Av. Cristo Redentor 400, Santa Cruz", "lineas": [["Capacitación en ventas", 1, 3000]], "pago": "Transferencia a cuenta 0000000000"},
+    "legal": "En Bolivia las facturas se emiten mediante el sistema de facturación del Servicio de Impuestos Nacionales (SIN). El IVA del 13 % va incluido en el precio. Esta herramienta sirve para cotizar y revisar importes.",
+    "intro": "Calcula una factura para Bolivia con el IVA del 13 % incluido en el precio, como se hace allí. La calculadora separa la parte del IVA dentro del total.",
+    "faq": [
+      ["¿El IVA se suma al precio?", "No. En Bolivia el precio ya incluye el IVA del 13 %. La calculadora separa la parte correspondiente al impuesto."],
+      ["¿Hay otros impuestos?", "Las ventas también pagan el Impuesto a las Transacciones (IT), que no se muestra en la factura al cliente."],
+      ["¿Este documento sirve como factura?", "No. La factura válida se emite por el sistema de facturación del SIN."]
+    ],
+    "fuentes": [["Servicio de Impuestos Nacionales", "https://www.impuestos.gob.bo/"]],
+    "revisado": "2026-12-21"
+  },
+  {
+    "slug": "guatemala", "nombre": "Guatemala", "de": "en Guatemala", "locale": "es-GT", "moneda": "GTQ",
+    "id": "NIT", "impuesto": "IVA",
+    "tasas": [[12, "12 % (general)"], [0, "Exento"]],
+    "retenciones": [[0, "Sin retención"]],
+    "retDefecto": 0,
+    "incluido": true,
+    "ejemplo": {"eNom": "José Pérez Morales", "eId": "1234567-8", "eDir": "6a Avenida 10-20, Zona 1, Ciudad de Guatemala", "cNom": "Comercializadora Maya S.A.", "cId": "9876543-2", "cDir": "Diagonal 6 12-42, Zona 10, Ciudad de Guatemala", "lineas": [["Fotografía de producto", 20, 150]], "pago": "Depósito a cuenta 000-000000-0"},
+    "legal": "En Guatemala las facturas se emiten como DTE en el régimen FEL (Factura Electrónica en Línea) de la SAT, a través de un certificador autorizado. Esta herramienta sirve para cotizar y revisar importes.",
+    "intro": "Prepara una factura con IVA del 12 % para Guatemala. Allí los precios suelen ir con el IVA incluido, así que la calculadora lo separa del total; desmarca la casilla si prefieres sumarlo.",
+    "faq": [
+      ["¿El precio lleva el IVA incluido?", "Normalmente sí: en Guatemala se factura con el IVA incluido en el total. La calculadora puede funcionar de las dos formas."],
+      ["¿Qué es FEL?", "Es el régimen de Factura Electrónica en Línea de la SAT. Cada factura la valida un certificador autorizado."],
+      ["¿Este documento sirve como factura?", "No. La factura válida es el DTE certificado en FEL."]
+    ],
+    "fuentes": [["SAT Guatemala", "https://portal.sat.gob.gt/"]],
+    "revisado": "2026-12-21"
+  },
+  {
+    "slug": "costa-rica", "nombre": "Costa Rica", "de": "en Costa Rica", "locale": "es-CR", "moneda": "CRC",
+    "id": "Cédula", "impuesto": "IVA",
+    "tasas": [[13, "13 % (general)"], [4, "4 % (reducida)"], [2, "2 % (reducida)"], [1, "1 % (canasta básica)"], [0, "Exento"]],
+    "retenciones": [[0, "Sin retención"]],
+    "retDefecto": 0,
+    "ejemplo": {"eNom": "María Fernanda Solís", "eId": "1-0234-0567", "eDir": "Barrio Escalante, San José", "cNom": "Tecnologías del Valle S.A.", "cId": "3-101-123456", "cDir": "Escazú, San José", "lineas": [["Traducción de documentos", 12, 25000]], "pago": "Transferencia SINPE a cuenta CR00000000000000000000"},
+    "legal": "En Costa Rica los comprobantes se emiten de forma electrónica ante el Ministerio de Hacienda, en el formato vigente 4.4. Esta herramienta sirve para cotizar y revisar importes.",
+    "intro": "Calcula una factura con IVA para Costa Rica, con la tarifa general del 13 % y las reducidas del 4 %, 2 % y 1 % para servicios y bienes concretos.",
+    "faq": [
+      ["¿Qué tarifa de IVA uso?", "La general es el 13 %. Hay tarifas reducidas: 4 % para algunos servicios de salud privada, 2 % para ciertos medicamentos y seguros, y 1 % para la canasta básica."],
+      ["¿Qué identificación pongo?", "La cédula física de la persona o la cédula jurídica de la empresa."],
+      ["¿Este documento sirve como factura?", "No. La factura válida es el comprobante electrónico aceptado por Hacienda."]
+    ],
+    "fuentes": [["Ministerio de Hacienda de Costa Rica", "https://www.hacienda.go.cr/"]],
+    "revisado": "2026-12-21"
+  },
+  {
+    "slug": "panama", "nombre": "Panamá", "de": "en Panamá", "locale": "es-PA", "moneda": "USD",
+    "id": "RUC", "impuesto": "ITBMS",
+    "tasas": [[7, "7 % (general)"], [10, "10 % (bebidas alcohólicas y hospedaje)"], [15, "15 % (tabaco)"], [0, "Exento"]],
+    "retenciones": [[0, "Sin retención"]],
+    "retDefecto": 0,
+    "ejemplo": {"eNom": "Gabriel Castillo", "eId": "8-123-4567", "eDir": "Calle 50, Obarrio, Ciudad de Panamá", "cNom": "Servicios Marítimos del Istmo S.A.", "cId": "155612345-2-2021", "cDir": "Costa del Este, Ciudad de Panamá", "lineas": [["Gestión de redes sociales", 1, 900]], "pago": "Transferencia ACH a cuenta 00-00-00-000000"},
+    "legal": "En Panamá la factura electrónica de la DGI se ha ido haciendo obligatoria por fases. Esta herramienta sirve para cotizar y revisar importes.",
+    "intro": "Prepara una factura con ITBMS para Panamá. La tasa general es el 7 %, de las más bajas de la región; el hospedaje y las bebidas alcohólicas van al 10 % y el tabaco al 15 %.",
+    "faq": [
+      ["¿Qué es el ITBMS?", "Es el Impuesto de Transferencia de Bienes Muebles y Servicios, el equivalente panameño del IVA. Su tasa general es el 7 %."],
+      ["¿En qué moneda facturo?", "En balboas o en dólares estadounidenses, que circulan a la par. La calculadora usa dólares."],
+      ["¿Este documento sirve como factura?", "No. La factura válida es la emitida por el sistema de facturación electrónica de la DGI o un medio autorizado."]
+    ],
+    "fuentes": [["DGI Panamá", "https://dgi.mef.gob.pa/"]],
+    "revisado": "2026-12-21"
+  },
+  {
+    "slug": "republica-dominicana", "nombre": "República Dominicana", "de": "en República Dominicana", "locale": "es-DO", "moneda": "DOP",
+    "id": "RNC", "impuesto": "ITBIS",
+    "tasas": [[18, "18 % (general)"], [16, "16 % (reducida)"], [0, "Exento"]],
+    "retenciones": [[0, "Sin retención"]],
+    "retDefecto": 0,
+    "ejemplo": {"eNom": "Paola Rosario", "eId": "001-0000000-1", "eDir": "Av. Winston Churchill 100, Santo Domingo", "cNom": "Constructora Caribe SRL", "cId": "131234567", "cDir": "Av. 27 de Febrero 300, Santiago", "lineas": [["Diseño de planos", 1, 45000]], "pago": "Transferencia a cuenta 000-000000-0"},
+    "legal": "En República Dominicana las facturas llevan un Número de Comprobante Fiscal (NCF) y se está pasando por etapas al comprobante fiscal electrónico (e-CF) de la DGII. Esta herramienta sirve para cotizar y revisar importes.",
+    "intro": "Calcula una factura con ITBIS para República Dominicana, con la tasa general del 18 % o la reducida del 16 % para algunos productos.",
+    "faq": [
+      ["¿Qué es el ITBIS?", "Es el Impuesto sobre la Transferencia de Bienes Industrializados y Servicios, el equivalente dominicano del IVA. Su tasa general es el 18 %."],
+      ["¿Qué es el NCF?", "Es el número que la DGII asigna a cada comprobante fiscal. Sin él, la factura no tiene validez fiscal."],
+      ["¿Este documento sirve como factura?", "No. Necesitas un NCF o un e-CF emitido según las normas de la DGII."]
+    ],
+    "fuentes": [["DGII", "https://dgii.gov.do/"]],
+    "revisado": "2026-12-21"
+  },
+  {
+    "slug": "el-salvador", "nombre": "El Salvador", "de": "en El Salvador", "locale": "es-SV", "moneda": "USD",
+    "id": "NIT", "impuesto": "IVA",
+    "tasas": [[13, "13 % (general)"], [0, "Exento"]],
+    "retenciones": [[0, "Sin retención"]],
+    "retDefecto": 0,
+    "ejemplo": {"eNom": "Ricardo Hernández", "eId": "0614-010190-101-1", "eDir": "Col. Escalón, San Salvador", "cNom": "Distribuidora Cuscatlán S.A. de C.V.", "cId": "0614-150510-102-3", "cDir": "Antiguo Cuscatlán, La Libertad", "lineas": [["Mantenimiento de equipos", 3, 80]], "pago": "Transferencia a cuenta 000000000"},
+    "legal": "En El Salvador los documentos tributarios electrónicos (DTE) del Ministerio de Hacienda se han ido haciendo obligatorios por grupos de contribuyentes. Esta herramienta sirve para cotizar y revisar importes.",
+    "intro": "Prepara una factura con IVA del 13 % para El Salvador, en dólares estadounidenses. Sirve para autónomos, profesionales y pequeñas empresas que quieren comprobar la base, el impuesto y el total antes de emitir su documento tributario electrónico.",
+    "faq": [
+      ["¿Qué tasa de IVA se aplica?", "La tasa general es el 13 %."],
+      ["¿Qué es un DTE?", "Es el documento tributario electrónico que sustituye a las facturas en papel en El Salvador."],
+      ["¿Este documento sirve como factura?", "No. La factura válida es el DTE transmitido al Ministerio de Hacienda."]
+    ],
+    "fuentes": [["Ministerio de Hacienda de El Salvador", "https://www.mh.gob.sv/"]],
+    "revisado": "2026-12-21"
+  }
+]

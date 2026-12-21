@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Genera la web estática de Factúralo en dist/ a partir de data/*.json.
+
+Uso: python3 build.py            -> construye dist/
+     python3 build.py --base URL -> usa otra URL base (para el sitemap y las canónicas)
+"""
+import html, json, shutil, sys, datetime
+from pathlib import Path
+
+RAIZ = Path(__file__).parent
+DIST = RAIZ / "dist"
+CFG = json.loads((RAIZ / "config.json").read_text())
+if "--base" in sys.argv:
+    CFG["base_url"] = sys.argv[sys.argv.index("--base") + 1]
+BASE = CFG["base_url"].rstrip("/")
+PAISES = json.loads((RAIZ / "data/paises.json").read_text())
+e = lambda s: html.escape(str(s), quote=True)
+HOY = datetime.date.today().isoformat()
+
+HREFLANG = {p["slug"]: p["locale"] for p in PAISES}
+
+
+def cabeza(titulo, desc, ruta, nivel, extra=""):
+    rel = "../" * nivel
+    ads = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={e(CFG["adsense_client"])}" crossorigin="anonymous"></script>'
+           if CFG.get("adsense_client") else "")
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(titulo)}</title>
+<meta name="claude:search" content="{e(desc)} Web de herramientas gratuitas con formulario a la izquierda y la factura a la derecha, fondo blanco y total destacado en amarillo. Parecido a un creador de facturas online.">
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{BASE}/{ruta}">
+{extra}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{rel}assets/style.css">
+{ads}
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="{rel}index.html"><b>{e(CFG["nombre"])}</b></a>
+  {{SELECTOR}}
+</div></header>
+"""
+
+
+def pie(nivel):
+    rel = "../" * nivel
+    return f"""<footer><div class="wrap">{e(CFG["nombre"])} · Herramientas gratuitas y orientativas. Revisa tu caso con un asesor fiscal. · <a href="{rel}index.html">Todos los países</a></div></footer>
+"""
+
+
+def selector(actual, nivel):
+    rel = "../" * nivel
+    ops = "".join(f'<option value="{rel}factura/{p["slug"]}.html"{" selected" if p["slug"] == actual else ""}>{e(p["nombre"])}</option>' for p in PAISES)
+    return f'<label class="pais" for="paisSel">País <select id="paisSel">{ops}</select></label>'
+
+
+def opciones(lista, defecto=None):
+    return "".join(f'<option value="{v}"{" selected" if v == defecto else ""}>{e(t)}</option>' for v, t in lista)
+
+
+def pagina_factura(p):
+    ej = p["ejemplo"]
+    titulo = f"Generador de facturas {p['de']} gratis · {p['impuesto']} {p['tasas'][0][0]:g} % | {CFG['nombre']}"
+    desc = f"Crea una factura {p['de']} con {p['impuesto']}" + (" y retenciones" if len(p["retenciones"]) > 1 else "") + f" calculados al momento. Gratis, sin registro y en {p['moneda']}."
+    alternos = "\n".join(f'<link rel="alternate" hreflang="{HREFLANG[q["slug"]]}" href="{BASE}/factura/{q["slug"]}.html">' for q in PAISES)
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}
+    app_ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": f"Generador de facturas {p['de']}",
+              "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": p["locale"],
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": p["moneda"]}}
+    extra = alternos + "\n" + "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (faq_ld, app_ld))
+    h = cabeza(titulo, desc, f"factura/{p['slug']}.html", 1, extra).replace("{SELECTOR}", selector(p["slug"], 1))
+    ret_iva = ""
+    if p.get("retIva"):
+        ret_iva = f'<label class="chk" for="retIva"><input type="checkbox" id="retIva"{" checked" if p["retIva"].get("defecto") else ""}>{e(p["retIva"]["label"])}</label>'
+    ret_sel = ""
+    if len(p["retenciones"]) > 1:
+        ret_sel = f'<div><label for="ret">Retención</label><select id="ret">{opciones(p["retenciones"], p.get("retDefecto"))}</select></div>'
+    else:
+        ret_sel = '<input type="hidden" id="ret" value="0">'
+    faq = "".join(f"<div><h3>{e(q)}</h3><p>{e(a)}</p></div>" for q, a in p["faq"])
+    fuentes = " · ".join(f'<a href="{e(u)}" rel="nofollow noopener">{e(n)}</a>' for n, u in p["fuentes"])
+    otros = "".join(f'<a href="{q["slug"]}.html">Factura {e(q["de"])}</a>' for q in PAISES if q["slug"] != p["slug"])
+    datos = {k: p[k] for k in ("slug", "locale", "moneda", "id", "impuesto", "ejemplo")}
+    for k in ("retIva", "umbralRet"):
+        if k in p:
+            datos[k] = p[k]
+    h += f"""
+<div class="wrap crumb"><a href="../index.html">Inicio</a> › Factura {e(p['de'])}</div>
+<section class="hero"><div class="wrap">
+  <h1>Generador de facturas {e(p['de'])}</h1>
+  <p>{e(p['intro'])}</p>
+</div></section>
+
+<main class="wrap app">
+<form class="form" id="f" autocomplete="off">
+  <div class="aviso">{e(p['legal'])}</div>
+  <fieldset><legend>Factura</legend>
+    <div class="g3">
+      <div><label for="num">Número</label><input id="num" value="2026-001"></div>
+      <div><label for="fecha">Fecha</label><input id="fecha" type="date"></div>
+      <div><label for="venc">Vencimiento</label><input id="venc" type="date"></div>
+    </div>
+  </fieldset>
+  <fieldset><legend>Tus datos</legend>
+    <div class="g2">
+      <div><label for="eNom">Nombre o empresa</label><input id="eNom" value="{e(ej['eNom'])}"></div>
+      <div><label for="eId">{e(p['id'])}</label><input id="eId" value="{e(ej['eId'])}"></div>
+    </div>
+    <div><label for="eDir">Dirección</label><input id="eDir" value="{e(ej['eDir'])}"></div>
+  </fieldset>
+  <fieldset><legend>Cliente</legend>
+    <div class="g2">
+      <div><label for="cNom">Nombre o empresa</label><input id="cNom" value="{e(ej['cNom'])}"></div>
+      <div><label for="cId">{e(p['id'])}</label><input id="cId" value="{e(ej['cId'])}"></div>
+    </div>
+    <div><label for="cDir">Dirección</label><input id="cDir" value="{e(ej['cDir'])}"></div>
+  </fieldset>
+  <fieldset><legend>Conceptos</legend>
+    <div id="lines"></div>
+    <button type="button" class="add" id="add">+ Añadir línea</button>
+  </fieldset>
+  <fieldset><legend>Impuestos</legend>
+    <div class="g2">
+      <div><label for="iva">{e(p['impuesto'])}</label><select id="iva">{opciones(p['tasas'])}</select></div>
+      {ret_sel}
+    </div>
+    {ret_iva}
+    <label class="chk" for="incl"><input type="checkbox" id="incl"{" checked" if p.get("incluido") else ""}>Los precios ya incluyen el {e(p['impuesto'])}</label>
+    <div><label for="notas">Notas o forma de pago</label><textarea id="notas" rows="2">{e(ej['pago'])}</textarea></div>
+  </fieldset>
+  <div class="acts">
+    <button type="button" class="primary" id="pdf">Descargar PDF</button>
+    <button type="button" id="copy">Copiar texto</button>
+    <button type="button" id="reset">Empezar de cero</button>
+  </div>
+  <div class="note" id="msg">Los datos de ejemplo son inventados. Lo que escribas se guarda solo en tu navegador.</div>
+</form>
+
+<article class="sheet" aria-label="Vista previa de la factura">
+  <div class="sh"><h2>Factura</h2><div class="meta" id="pMeta"></div></div>
+  <div class="parts"><div id="pE"></div><div id="pC"></div></div>
+  <table><thead><tr><th>Concepto</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Importe</th></tr></thead><tbody id="pL"></tbody></table>
+  <div class="tot" id="pT"></div>
+  <div class="foot" id="pN"></div>
+</article>
+</main>
+
+<section class="info"><div class="wrap">
+  <h2>Preguntas frecuentes sobre facturar {e(p['de'])}</h2>
+  <div class="faq">{faq}</div>
+  <div class="legal"><p class="src">Datos fiscales revisados el {e(p['revisado'])}. Fuentes: {fuentes}</p></div>
+</div></section>
+<section class="otros"><div class="wrap"><h2>Facturas para otros países</h2><div class="chips">{otros}</div></div></section>
+{pie(1)}
+<script type="application/json" id="pais">{json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
+"""
+    return h
+
+
+def pagina_inicio():
+    titulo = f"{CFG['nombre']} · Generador de facturas gratis para España y Latinoamérica"
+    desc = "Crea facturas gratis con los impuestos de tu país: IVA, IGV, ITBMS o ITBIS y las retenciones de cada sitio. España, México, Argentina, Colombia, Chile, Perú y más."
+    h = cabeza(titulo, desc, "", 0).replace("{SELECTOR}", "")
+    tarjetas = "".join(f'<a href="factura/{p["slug"]}.html"><b>{e(p["nombre"])}</b><span>{e(p["impuesto"])} {p["tasas"][0][0]:g} % · {e(p["moneda"])}</span></a>' for p in PAISES)
+    h += f"""
+<section class="band"><div class="wrap">
+  <h1>Facturas gratis con los impuestos de tu país</h1>
+  <p>Elige tu país y rellena los datos: la factura se calcula sola con el impuesto y las retenciones que se usan allí. Sin registro y sin enviar tus datos a ningún servidor.</p>
+</div></section>
+<main class="wrap"><div class="grid">{tarjetas}</div></main>
+{pie(0)}
+</body>
+</html>
+"""
+    return h
+
+
+def main():
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    (DIST / "factura").mkdir(parents=True)
+    shutil.copytree(RAIZ / "assets", DIST / "assets")
+    urls = [""]
+    (DIST / "index.html").write_text(pagina_inicio())
+    for p in PAISES:
+        ruta = f"factura/{p['slug']}.html"
+        (DIST / ruta).write_text(pagina_factura(p))
+        urls.append(ruta)
+    (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        "".join(f"  <url><loc>{BASE}/{u}</loc><lastmod>{HOY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+    if CFG.get("indexnow_key"):
+        (DIST / f"{CFG['indexnow_key']}.txt").write_text(CFG["indexnow_key"])
+    (DIST / "urls.txt").write_text("\n".join(f"{BASE}/{u}" for u in urls) + "\n")
+    print(f"OK · {len(urls)} páginas en {DIST}")
+
+
+if __name__ == "__main__":
+    main()

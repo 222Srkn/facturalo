@@ -1,0 +1,52 @@
+name: Construir, revisar y publicar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Construir la web
+        run: python3 build.py
+      - name: Control de calidad (si falla, no se publica)
+        run: python3 fabrica/validar.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Avisar a los buscadores (IndexNow)
+        if: ${{ hashFiles('dist/*.txt') != '' }}
+        run: |
+          KEY=$(python3 -c "import json;print(json.load(open('config.json')).get('indexnow_key',''))")
+          HOST=$(python3 -c "import json,urllib.parse;print(urllib.parse.urlparse(json.load(open('config.json'))['base_url']).netloc)")
+          if [ -n "$KEY" ]; then
+            python3 - "$KEY" "$HOST" <<'PY'
+          import json, sys, urllib.request
+          key, host = sys.argv[1], sys.argv[2]
+          urls = [u for u in open("dist/urls.txt").read().split() if u]
+          body = json.dumps({"host": host, "key": key, "keyLocation": f"https://{host}/{key}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json"})
+          print(urllib.request.urlopen(req).status)
+          PY
+          fi
