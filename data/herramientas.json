@@ -1,0 +1,65 @@
+[
+  {
+    "modo": "presupuesto",
+    "ruta": "presupuesto.html",
+    "nombre": "Presupuesto o cotización",
+    "corto": "Presupuesto",
+    "resumen": "Oferta de precio con impuesto, descuento y validez",
+    "titulo": "Generador de presupuestos y cotizaciones gratis, con IVA de tu país",
+    "h1": "Presupuestos y cotizaciones gratis",
+    "desc": "Haz un presupuesto o cotización con el IVA, IGV, ITBMS o ITBIS de tu país, descuento y fecha de validez. Gratis, sin registro y listo para PDF.",
+    "intro": "Prepara un presupuesto (como se dice en España) o una cotización (como se dice en buena parte de Latinoamérica) con el impuesto de tu país, un descuento opcional y la fecha hasta la que mantienes el precio. Cuando el cliente lo acepte, pasa los mismos datos a la factura.",
+    "aviso": "Un presupuesto o una cotización no es una factura: es una oferta de precio antes de hacer el trabajo. Cuando vendas o prestes el servicio tendrás que emitir la factura que corresponda en tu país.",
+    "faq": [
+      ["¿Qué diferencia hay entre presupuesto, cotización y factura?", "Presupuesto y cotización son lo mismo con distinto nombre según el país: una oferta de precio antes de hacer el trabajo. La factura se emite después, cuando se vende o se presta el servicio, y es el documento que cuenta para los impuestos."],
+      ["¿Cuánto tiempo debe ser válido?", "Lo decides tú y conviene escribirlo. Aquí se propone una validez de 15 días desde la fecha, que puedes cambiar. Así nadie te pide el mismo precio meses después, cuando tus costes han cambiado."],
+      ["¿Pongo los precios con o sin impuesto?", "Como prefieras, pero muestra siempre el total con impuesto para que el cliente sepa lo que pagará. Si tus precios ya lo incluyen, marca la casilla y la herramienta separa la base y el impuesto."]
+    ],
+    "nota_fuentes": "Las tasas de impuesto son las mismas que en la página de factura de cada país, donde están sus fuentes oficiales y la fecha de revisión.",
+    "fuentes": [],
+    "revisado": "2026-12-22"
+  },
+  {
+    "modo": "cobro",
+    "ruta": "cuenta-de-cobro.html",
+    "nombre": "Cuenta de cobro (Colombia)",
+    "corto": "Cuenta de cobro",
+    "resumen": "Para personas naturales no obligadas a facturar",
+    "titulo": "Cuenta de cobro gratis en Colombia, con valor en letras y retención",
+    "h1": "Cuenta de cobro para Colombia",
+    "desc": "Genera una cuenta de cobro con el formato «debe a», el valor en letras y en pesos, la retención en la fuente y tus datos bancarios. Gratis y en PDF.",
+    "intro": "Genera una cuenta de cobro con el formato que se usa en Colombia: quién debe, a quién, la suma en letras y en pesos, el concepto, la retención en la fuente que te practicará quien paga y la cuenta donde quieres recibir el dinero. Pensada para personas naturales no obligadas a facturar.",
+    "aviso": "Si estás obligado a facturar, tienes que emitir factura electrónica validada por la DIAN y la cuenta de cobro no la reemplaza. Cuando le cobras a una empresa, es ella quien debe elaborar el documento soporte de la compra.",
+    "faq": [
+      ["¿Quién hace el documento soporte?", "El comprador. La DIAN indica que, cuando alguien compra a un sujeto no obligado a expedir factura electrónica, es el comprador quien debe elaborar el documento soporte en adquisiciones para respaldar la operación. Tú le entregas la cuenta de cobro con tus datos y los del servicio."],
+      ["¿Cuándo dejo de poder cobrar sin IVA?", "Hay varias condiciones para no ser responsable de IVA. Una es el tamaño de los contratos: la DIAN recuerda que, antes de firmar un contrato de bienes o servicios gravados por más de 3.500 UVT, el contratista debe inscribirse en el RUT como responsable de IVA. En ese caso elige IVA del 19 % y revisa tu obligación de facturar."],
+      ["¿Cuánto me van a retener?", "Depende de quién te paga y de tu situación. Por honorarios a personas naturales la retención en la fuente suele ser del 10 %, y del 11 % si los contratos o pagos del año con ese cliente superan 3.300 UVT. Elige el porcentaje que te indique el pagador y verás el neto que recibirás."]
+    ],
+    "fuentes": [
+      ["DIAN · Documento soporte en adquisiciones con no obligados a facturar", "https://micrositios.dian.gov.co/sistema-de-facturacion-electronica/documento-soporte/"],
+      ["DIAN · Concepto 013873 de 2026 (responsables de IVA y contratos de más de 3.500 UVT)", "https://www.dian.gov.co/Contribuyentes-Plus/Documents/4-CONCEPTO-013873-int-1333-DE-2026-AGOSTO-6.pdf"],
+      ["DIAN", "https://www.dian.gov.co/"]
+    ],
+    "revisado": "2026-12-22"
+  },
+  {
+    "modo": "recibo",
+    "ruta": "recibo.html",
+    "nombre": "Recibo de pago",
+    "corto": "Recibo",
+    "resumen": "Importe en letras, forma de pago y saldo pendiente",
+    "titulo": "Recibo de pago gratis con la cantidad en letras, para tu país",
+    "h1": "Recibo de pago con importe en letras",
+    "desc": "Crea un recibo de pago con la cantidad en número y en letras, la forma de pago y el saldo pendiente. En euros, pesos, soles, dólares y más monedas.",
+    "intro": "Haz un recibo de pago con la cantidad escrita en número y en letras, el concepto, la forma de pago y, si el pago es parcial, lo que queda por pagar. Sirve para alquileres, señales, cuotas o cualquier cobro en efectivo o por transferencia, en la moneda de tu país.",
+    "aviso": "Un recibo prueba que alguien te ha pagado, pero no sustituye a la factura cuando la ley de tu país te obliga a emitirla.",
+    "faq": [
+      ["¿Qué debe llevar un recibo?", "Número, fecha y lugar; quién paga y quién cobra, con su identificación; la cantidad en número y en letras; el concepto; la forma de pago y la firma de quien recibe el dinero."],
+      ["¿Por qué se escribe la cantidad en letras?", "Porque una cantidad escrita con palabras es mucho más difícil de alterar que una cifra. Antes de firmar, comprueba que el número y las letras digan lo mismo."],
+      ["¿Sirve para un pago parcial?", "Sí. Escribe el total de la deuda y el recibo mostrará el saldo que queda pendiente después de este pago, para que las dos partes lo tengan por escrito."]
+    ],
+    "nota_fuentes": "El recibo no calcula impuestos. Si tu cobro lleva IVA u otro impuesto, haz una factura de tu país.",
+    "fuentes": [],
+    "revisado": "2026-12-22"
+  }
+]

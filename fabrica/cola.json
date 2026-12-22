@@ -1,14 +1,77 @@
 {
   "nota": "Lista de trabajo de la fábrica. Estados: pendiente → en_curso → hecho | descartado. Prioridad 1 = primero.",
   "tareas": [
-    {"id": "pais-honduras", "tipo": "pais", "objetivo": "Factura en Honduras (ISV)", "prioridad": 2, "estado": "pendiente", "notas": "Comprobar tasa ISV vigente y régimen de facturación SAR antes de publicar."},
-    {"id": "pais-nicaragua", "tipo": "pais", "objetivo": "Factura en Nicaragua (IVA)", "prioridad": 3, "estado": "pendiente", "notas": "Comprobar tasa y retenciones en la DGI."},
-    {"id": "pais-puerto-rico", "tipo": "pais", "objetivo": "Factura en Puerto Rico (IVU)", "prioridad": 3, "estado": "pendiente", "notas": "IVU estatal + municipal; moneda USD."},
-    {"id": "pais-venezuela", "tipo": "pais", "objetivo": "Factura en Venezuela (IVA)", "prioridad": 4, "estado": "pendiente", "notas": "Datos muy cambiantes (IGTF, moneda). Solo con fuente oficial del SENIAT de este año."},
-    {"id": "herr-presupuesto", "tipo": "herramienta", "objetivo": "Generador de presupuestos / cotizaciones por país", "prioridad": 1, "estado": "pendiente", "notas": "Reutiliza paises.json; documento sin validez fiscal, así que sirve igual en todos los países."},
-    {"id": "herr-cuenta-cobro", "tipo": "herramienta", "objetivo": "Cuenta de cobro (Colombia)", "prioridad": 1, "estado": "pendiente", "notas": "Muy buscada en Colombia por personas naturales no obligadas a facturar."},
-    {"id": "herr-recibo", "tipo": "herramienta", "objetivo": "Recibo de pago por país", "prioridad": 2, "estado": "pendiente", "notas": ""},
-    {"id": "herr-boleta-honorarios", "tipo": "herramienta", "objetivo": "Calculadora bruto ↔ líquido de boleta de honorarios (Chile)", "prioridad": 2, "estado": "pendiente", "notas": "Retención 15,25 % en 2026, 16 % en 2027: actualizar el 1 de enero."},
-    {"id": "mant-2027", "tipo": "mantenimiento", "objetivo": "Revisar todos los datos fiscales para 2027", "prioridad": 1, "estado": "pendiente", "notas": "Ejecutar a primeros de enero de 2027: Chile sube al 16 %, revisar UVT de Colombia, UIT de Perú, IVA de Ecuador y Verifactu en España."}
+    {
+      "id": "pais-honduras",
+      "tipo": "pais",
+      "objetivo": "Factura en Honduras (ISV)",
+      "prioridad": 2,
+      "estado": "pendiente",
+      "notas": "Comprobar tasa ISV vigente y régimen de facturación SAR antes de publicar."
+    },
+    {
+      "id": "pais-nicaragua",
+      "tipo": "pais",
+      "objetivo": "Factura en Nicaragua (IVA)",
+      "prioridad": 3,
+      "estado": "pendiente",
+      "notas": "Comprobar tasa y retenciones en la DGI."
+    },
+    {
+      "id": "pais-puerto-rico",
+      "tipo": "pais",
+      "objetivo": "Factura en Puerto Rico (IVU)",
+      "prioridad": 3,
+      "estado": "pendiente",
+      "notas": "IVU estatal + municipal; moneda USD."
+    },
+    {
+      "id": "pais-venezuela",
+      "tipo": "pais",
+      "objetivo": "Factura en Venezuela (IVA)",
+      "prioridad": 4,
+      "estado": "pendiente",
+      "notas": "Datos muy cambiantes (IGTF, moneda). Solo con fuente oficial del SENIAT de este año."
+    },
+    {
+      "id": "herr-presupuesto",
+      "tipo": "herramienta",
+      "objetivo": "Generador de presupuestos / cotizaciones por país",
+      "prioridad": 1,
+      "estado": "hecho",
+      "notas": "Reutiliza paises.json; documento sin validez fiscal, así que sirve igual en todos los países."
+    },
+    {
+      "id": "herr-cuenta-cobro",
+      "tipo": "herramienta",
+      "objetivo": "Cuenta de cobro (Colombia)",
+      "prioridad": 1,
+      "estado": "hecho",
+      "notas": "Muy buscada en Colombia por personas naturales no obligadas a facturar."
+    },
+    {
+      "id": "herr-recibo",
+      "tipo": "herramienta",
+      "objetivo": "Recibo de pago por país",
+      "prioridad": 2,
+      "estado": "hecho",
+      "notas": ""
+    },
+    {
+      "id": "herr-boleta-honorarios",
+      "tipo": "herramienta",
+      "objetivo": "Calculadora bruto ↔ líquido de boleta de honorarios (Chile)",
+      "prioridad": 2,
+      "estado": "pendiente",
+      "notas": "Retención 15,25 % en 2026, 16 % en 2027: actualizar el 1 de enero."
+    },
+    {
+      "id": "mant-2027",
+      "tipo": "mantenimiento",
+      "objetivo": "Revisar todos los datos fiscales para 2027",
+      "prioridad": 1,
+      "estado": "pendiente",
+      "notas": "Ejecutar a primeros de enero de 2027: Chile sube al 16 %, revisar UVT de Colombia, UIT de Perú, IVA de Ecuador y Verifactu en España."
+    }
   ]
 }

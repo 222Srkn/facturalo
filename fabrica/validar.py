@@ -47,6 +47,26 @@ for p in paises:
     if len(p.get("intro", "")) < 120:
         errores.append(f"{s}: introducción demasiado corta")
 
+# 1b · Herramientas (presupuesto, recibo, cuenta de cobro…)
+for h in json.loads((RAIZ / "data/herramientas.json").read_text()):
+    m = h.get("modo", "?")
+    for k in ("modo", "ruta", "nombre", "titulo", "h1", "desc", "intro", "aviso", "faq", "revisado"):
+        if not h.get(k):
+            errores.append(f"herramienta {m}: falta «{k}»")
+    if len(h.get("faq", [])) < 3:
+        errores.append(f"herramienta {m}: menos de 3 preguntas frecuentes")
+    if not h.get("fuentes") and not h.get("nota_fuentes"):
+        errores.append(f"herramienta {m}: sin fuentes ni nota sobre su origen")
+    if not all(u.startswith("https://") for _, u in h.get("fuentes", [])):
+        errores.append(f"herramienta {m}: fuente sin https")
+    try:
+        if (hoy - datetime.date.fromisoformat(h["revisado"])).days > MAX_DIAS:
+            errores.append(f"herramienta {m}: datos sin revisar desde hace más de un año")
+    except Exception:
+        errores.append(f"herramienta {m}: fecha de revisión no válida")
+    if not (DIST / h.get("ruta", "")).is_file():
+        errores.append(f"herramienta {m}: no se ha generado {h.get('ruta')}")
+
 
 # 2 · Páginas
 class Lector(HTMLParser):

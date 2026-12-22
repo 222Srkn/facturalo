@@ -82,4 +82,15 @@ footer{padding:22px 0;font-size:13px;color:var(--mut);border-top:1px solid var(-
 .band h1{font-size:clamp(34px,5.5vw,52px);font-weight:800;max-width:18ch}
 .band p{max-width:60ch;margin:12px 0 0;font-size:17px}
 
+.cuerpo{font-size:15px;margin:18px 0 0}
+.cuerpo small{display:block;font-size:12px;font-weight:800;color:#56616b;margin-bottom:2px}
+.cc{margin-top:12px}
+.firma{margin-top:56px;font-size:14px;max-width:260px}
+.firma span{display:block;border-top:1px solid #101418;margin-bottom:6px}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:0 0 48px}
+.tools a{display:block;border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;background:var(--card)}
+.tools a:hover{border-color:var(--ink)}
+.tools b{display:block;font-size:18px}
+.tools span{font-size:14px;color:var(--mut)}
+.sec{font-size:22px;font-weight:800;margin:0 0 14px}
 @media print{header,.crumb,.hero,.form,.info,.otros,footer{display:none!important}.app{display:block;padding:0}.sheet{border:0;box-shadow:none;position:static;padding:0}body{background:#fff}}
