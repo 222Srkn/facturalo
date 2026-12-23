@@ -171,7 +171,8 @@ def pagina_factura(p):
 
 def chips_herr(nivel, pais=None, salvo=None):
     rel = "../" * nivel
-    hs = [h for h in HERR if h["modo"] != salvo and (h["modo"] != "cobro" or pais in (None, "colombia"))]
+    SOLO = {"cobro": "colombia", "honorarios": "chile"}  # herramientas de un solo país
+    hs = [h for h in HERR if h["modo"] != salvo and (h["modo"] not in SOLO or pais in (None, SOLO[h["modo"]]))]
     return "".join(f'<a href="{rel}{h["ruta"]}">{e(h["nombre"])}</a>' for h in hs)
 
 
@@ -221,6 +222,21 @@ def form_herr(h):
     <div><label for="forma">Forma de pago</label><select id="forma">{opciones([(x, x) for x in ("Efectivo", "Transferencia", "Tarjeta", "Cheque", "Depósito bancario")])}</select></div>
     <div><label for="notas">Notas</label><textarea id="notas" rows="2"></textarea></div>
   </fieldset>"""
+    if m == "honorarios":
+        anio = max(a for a, _ in h["tasas"] if str(a) <= HOY[:4]) if any(str(a) <= HOY[:4] for a, _ in h["tasas"]) else h["tasas"][0][0]
+        anios = [(a, f"{a} · retención {str(t).replace('.', ',')} %") for a, t in h["tasas"]]
+        return f"""
+  <fieldset><legend>Boleta</legend>
+    <div class="g2"><div><label for="anio">Año de emisión</label><select id="anio">{opciones(anios, anio)}</select></div>
+    <div><label for="sentido">Quiero calcular</label><select id="sentido">{opciones([("bruto", "Del bruto al líquido"), ("liquido", "Del líquido al bruto")], "bruto")}</select></div></div>
+    {campo("monto", '<span id="montoLbl">Monto bruto de la boleta</span>', "850000", "number", ' min="0" step="1" inputmode="numeric"')}
+    <label class="chk" for="retiene"><input type="checkbox" id="retiene" checked>Quien recibe la boleta retiene (empresas y la mayoría de contribuyentes con contabilidad)</label>
+  </fieldset>
+  <fieldset><legend>Datos para la simulación (opcional)</legend>
+    <div class="g2">{campo("eNom", "Tu nombre", "Javiera Muñoz Soto")}{campo("eId", "Tu RUT", "12.345.678-5")}</div>
+    <div class="g2">{campo("cNom", "Quien paga", "Comercial Pacífico SpA")}{campo("cId", "RUT de quien paga", "76.123.456-7")}</div>
+    {campo("concepto", "Concepto", "Desarrollo de sitio web")}
+  </fieldset>"""
     co = next(p for p in PAISES if p["slug"] == "colombia")
     return f"""
   <fieldset><legend>Cuenta de cobro</legend>
@@ -246,11 +262,15 @@ def pagina_herramienta(h):
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in h["faq"]]}
     app_ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": h["h1"], "applicationCategory": "BusinessApplication",
-              "operatingSystem": "Web", "inLanguage": "es-CO" if m == "cobro" else "es", "offers": {"@type": "Offer", "price": "0"}}
+              "operatingSystem": "Web", "inLanguage": {"cobro": "es-CO", "honorarios": "es-CL"}.get(m, "es"), "offers": {"@type": "Offer", "price": "0"}}
     extra = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (faq_ld, app_ld))
     out = cabeza(f"{h['titulo']} | {CFG['nombre']}", h["desc"], h["ruta"], 0, extra).replace("{SELECTOR}", "")
     campos = ("slug", "nombre", "locale", "moneda", "id", "impuesto", "tasas", "incluido", "ejemplo")
-    if m == "cobro":
+    if m == "honorarios":
+        cl = next(p for p in PAISES if p["slug"] == "chile")
+        paises = [{k: cl.get(k) for k in campos}]
+        lineas = None
+    elif m == "cobro":
         co = next(p for p in PAISES if p["slug"] == "colombia")
         paises = [{**{k: co.get(k) for k in campos}, "tasas": [[0, "Sin IVA (no responsable de IVA)"], [19, "19 % (responsable de IVA)"]]}]
         lineas = [["Diseño de piezas gráficas para la campaña de diciembre", 1, 2500000]]
@@ -258,6 +278,8 @@ def pagina_herramienta(h):
         paises = [{k: p.get(k) for k in campos} for p in PAISES]
         lineas = PAISES[0]["ejemplo"]["lineas"]
     cfg = {"modo": m, "paises": paises, "lineas": None if m == "recibo" else lineas}
+    if m == "honorarios":
+        cfg["tasas"] = h["tasas"]
     faq = "".join(f"<div><h3>{e(q)}</h3><p>{e(a)}</p></div>" for q, a in h["faq"])
     fuentes = ""
     if h["fuentes"]:
@@ -266,6 +288,8 @@ def pagina_herramienta(h):
         fuentes += f'<p class="src">{e(h["nota_fuentes"])}</p>'
     if m == "cobro":
         rel_paises = '<a href="factura/colombia.html">Factura en Colombia</a>'
+    elif m == "honorarios":
+        rel_paises = '<a href="factura/chile.html">Factura en Chile</a>'
     else:
         rel_paises = "".join(f'<a href="factura/{p["slug"]}.html">Factura {e(p["de"])}</a>' for p in PAISES)
     out += f"""
@@ -294,11 +318,11 @@ def pagina_herramienta(h):
   <div class="faq">{faq}</div>
   <div class="legal">{fuentes}</div>
 </div></section>
-<section class="otros"><div class="wrap"><h2>Otros documentos</h2><div class="chips">{chips_herr(0, "colombia" if m == "cobro" else None, m)}</div>
+<section class="otros"><div class="wrap"><h2>Otros documentos</h2><div class="chips">{chips_herr(0, {"cobro": "colombia", "honorarios": "chile"}.get(m), m)}</div>
 <h2 style="margin-top:24px">Facturas</h2><div class="chips">{rel_paises}</div></div></section>
 {pie(0)}
 <script type="application/json" id="cfg">{json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/")}</script>
-<script src="assets/doc.js"></script>
+<script src="assets/{"honorarios.js" if m == "honorarios" else "doc.js"}"></script>
 </body>
 </html>
 """

@@ -33,7 +33,7 @@ function enteroLetras(n) {
   return mill + (r ? ' ' + f6(r) : '');
 }
 const MON = {EUR: ['euro', 'euros'], PEN: ['sol', 'soles'], USD: ['dólar', 'dólares'], PYG: ['guaraní', 'guaraníes'], BOB: ['boliviano', 'bolivianos'],
-  GTQ: ['quetzal', 'quetzales'], CRC: ['colón', 'colones']};
+  GTQ: ['quetzal', 'quetzales'], CRC: ['colón', 'colones'], HNL: ['lempira', 'lempiras']};
 function letras(x, moneda, dec) {
   const [sg, pl] = MON[moneda] || ['peso', 'pesos'];
   x = Math.max(0, Math.round(x * 10 ** dec) / 10 ** dec);

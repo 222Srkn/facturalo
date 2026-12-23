@@ -258,5 +258,27 @@
     ],
     "fuentes": [["Ministerio de Hacienda de El Salvador", "https://www.mh.gob.sv/"]],
     "revisado": "2026-12-21"
+  },
+  {
+    "slug": "honduras", "nombre": "Honduras", "de": "en Honduras", "locale": "es-HN", "moneda": "HNL",
+    "id": "RTN", "impuesto": "ISV",
+    "tasas": [[15, "15 % (tasa general)"], [18, "18 % (bebidas alcohólicas, cigarrillos y boletos aéreos)"], [0, "0 % (exportación) o exento"]],
+    "retenciones": [[0, "Sin retención"], [12.5, "Retención ISR 12,5 % (honorarios y servicios técnicos, art. 50)"]],
+    "retDefecto": 0,
+    "ejemplo": {"eNom": "María Fernanda Cruz Zelaya", "eId": "0801-1990-12345", "eDir": "Col. Palmira, Tegucigalpa, M.D.C.", "cNom": "Inversiones Morazán S. de R.L.", "cId": "0801-9015-123456", "cDir": "Barrio Río de Piedras, San Pedro Sula", "lineas": [["Asesoría contable mensual", 1, 12000]], "pago": "Depósito o transferencia a cuenta 000-000000-0"},
+    "legal": "En Honduras quien vende bienes o presta servicios debe emitir un comprobante fiscal (factura, ticket, recibo por honorarios profesionales…) dentro del Régimen de Facturación del SAR, impreso por una imprenta autorizada o emitido en su Oficina Virtual. El Acuerdo 739-2026 reforma ese régimen e incorpora la facturación electrónica de forma gradual. Esta herramienta sirve para cotizar y revisar importes, no sustituye al documento fiscal.",
+    "intro": "Calcula una factura en lempiras con el Impuesto Sobre Ventas (ISV) de Honduras: 15 % en general y 18 % para bebidas alcohólicas, cigarrillos y boletos aéreos. Si cobras honorarios o servicios técnicos a una empresa o institución, aplica la retención del 12,5 % del Impuesto Sobre la Renta y verás lo que te van a depositar.",
+    "faq": [
+      ["¿Cuándo se cobra el ISV del 18 %?", "Según el SAR, el 18 % se aplica a la venta o importación de cerveza, aguardiente, licores y otras bebidas alcohólicas, a los cigarrillos y a los boletos de transporte aéreo. El resto de bienes y servicios gravados paga el 15 %, y las exportaciones el 0 %."],
+      ["¿Quién me retiene el 12,5 % de mis honorarios?", "Las personas jurídicas, públicas o privadas, que te paguen honorarios profesionales, comisiones o servicios técnicos deben retener el 12,5 % del pago a cuenta del Impuesto Sobre la Renta (artículo 50 de la Ley del ISR), salvo que estés exonerado. Pide el comprobante de retención para descontarlo en tu declaración."],
+      ["¿Tengo que cobrar ISV si vendo poco?", "Las personas con un solo establecimiento y ventas gravadas de hasta L 250.000 al año pueden estar en el Régimen Simplificado: no recaudan el ISV, pero presentan una declaración anual de ventas antes del 31 de enero. Si es tu caso, elige «exento» y confirma tu situación con el SAR."]
+    ],
+    "fuentes": [
+      ["SAR · Generalidades del Impuesto Sobre Ventas (2026)", "https://www.sar.gob.hn/wp-content/uploads/2026/07/Generalidades-Impuesto-Sobre-Ventas.pdf"],
+      ["SAR · Retenciones por servicios, honorarios y otros (art. 50)", "https://www.sar.gob.hn/wp-content/uploads/2024/07/Ayuda-Declaracion-Jurada-Retenciones-por-Servicios-Honorarios-y-Otros-Art.-50-Codigo-112.pdf"],
+      ["SAR · Régimen de Facturación (incluye el Acuerdo 739-2026)", "https://www.sar.gob.hn/facturacion/"],
+      ["SAR · Recibos por honorarios desde la Oficina Virtual (dic. 2026)", "https://www.sar.gob.hn/2026/12/sar-capacita-a-agremiados-del-colegio-de-ingenieros-civiles-sobre-emision-de-recibos-por-honorarios-desde-la-oficina-virtual/"]
+    ],
+    "revisado": "2026-12-23"
   }
 ]

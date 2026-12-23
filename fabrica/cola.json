@@ -6,7 +6,7 @@
       "tipo": "pais",
       "objetivo": "Factura en Honduras (ISV)",
       "prioridad": 2,
-      "estado": "pendiente",
+      "estado": "hecho",
       "notas": "Comprobar tasa ISV vigente y régimen de facturación SAR antes de publicar."
     },
     {
@@ -62,8 +62,8 @@
       "tipo": "herramienta",
       "objetivo": "Calculadora bruto ↔ líquido de boleta de honorarios (Chile)",
       "prioridad": 2,
-      "estado": "pendiente",
-      "notas": "Retención 15,25 % en 2026, 16 % en 2027: actualizar el 1 de enero."
+      "estado": "hecho",
+      "notas": "Retención 15,25 % en 2026, 16 % en 2027: actualizar el 1 de enero. Hecha con selector de año (2026, 2027, 2028); el año por defecto es el actual."
     },
     {
       "id": "mant-2027",
