@@ -280,5 +280,30 @@
       ["SAR · Recibos por honorarios desde la Oficina Virtual (dic. 2026)", "https://www.sar.gob.hn/2026/12/sar-capacita-a-agremiados-del-colegio-de-ingenieros-civiles-sobre-emision-de-recibos-por-honorarios-desde-la-oficina-virtual/"]
     ],
     "revisado": "2026-12-23"
+  },
+  {
+    "slug": "puerto-rico", "nombre": "Puerto Rico", "de": "en Puerto Rico", "locale": "es-PR", "moneda": "USD",
+    "id": "Reg. Comerciante", "impuesto": "IVU",
+    "tasas": [[11.5, "11,5 % (10,5 % estatal + 1 % municipal)"], [7, "7 % (alimentos preparados con certificado de tasa reducida)"], [4, "4 % (servicios a otros comerciantes y servicios profesionales designados)"], [0, "0 % (exento)"]],
+    "retenciones": [[0, "Sin retención"], [10, "Retención 10 % por servicios prestados (Sección 1062.03)"]],
+    "retDefecto": 0,
+    "ejemplo": {"eNom": "Gabriela Rivera Ortiz", "eId": "0000000-0000", "eDir": "Calle Loíza 1850, San Juan, PR 00911", "cNom": "Distribuidora Borinquen LLC", "cId": "0000000-0001", "cDir": "Ave. Las Américas 300, Ponce, PR 00717", "lineas": [["Diseño e impresión del catálogo anual", 1, 1300]], "pago": "Transferencia o ACH a cuenta 000000000"},
+    "legal": "En Puerto Rico el comerciante que vende bienes o servicios tributables debe estar inscrito en el Registro de Comerciantes de SURI, cobrar el IVU aparte del precio y presentar cada mes la Planilla Mensual de IVU (Modelo SC 2915). Desde el periodo de julio de 2026 el IVU municipal se declara en esa misma planilla y no por separado ante el municipio. Esta herramienta sirve para preparar y revisar facturas; no sustituye tus obligaciones con el Departamento de Hacienda.",
+    "intro": "Calcula una factura en dólares con el Impuesto sobre Ventas y Uso (IVU) de Puerto Rico: 11,5 % en general (10,5 % estatal y 1 % municipal), 4 % para los servicios que prestas a otros comerciantes y los servicios profesionales designados, y 7 % para alimentos preparados en negocios con certificado. Si cobras servicios, aplica la retención del 10 % y verás lo que te van a pagar.",
+    "faq": [
+      ["¿Por qué el IVU es 11,5 % y no 10,5 %?", "El IVU tiene dos partes: el 10,5 % estatal y el 1 % municipal, que se suman en la factura. En la Planilla Mensual de IVU (Modelo SC 2915) se declaran en líneas distintas y, desde el periodo de julio de 2026, el municipal se paga también a través de SURI en la misma planilla (Carta Circular CC RI 26-13)."],
+      ["¿Cuándo cobro solo el 4 %?", "Los servicios que prestas a otro comerciante y los servicios profesionales designados (por ejemplo, abogados, contadores públicos autorizados, ingenieros, agrimensores, arquitectos o corredores de bienes raíces) pagan un 4 % de IVU estatal y no llevan IVU municipal. Si el cliente es un consumidor y no un comerciante, aplica el 11,5 %."],
+      ["¿Me van a retener el 10 % de mis servicios?", "Según la Sección 1062.03 del Código de Rentas Internas, quien te paga por servicios prestados en su negocio debe retener el 10 % e informarlo en el formulario 480.6SP. Si tienes relevo de retención, que Hacienda emite en SURI, o la declaración jurada de la CC RI 17-02, el pagador no te retiene. Elige «Sin retención» en ese caso."]
+    ],
+    "fuentes": [
+      ["Hacienda · Planilla Mensual de IVU, Modelo SC 2915 (de julio de 2026 en adelante)", "https://hacienda.pr.gov/documentos/planilla-mensual-de-impuesto-sobre-ventas-y-uso-y-sobre-importaciones-julio-2026-en-adelante-sales-and-use-tax-and-tax-imports-monthly-return-july-2026-and"],
+      ["Hacienda · Carta Circular CC RI 26-13: IVU municipal en SURI (30 jun. 2026)", "https://hacienda.pr.gov/publicaciones/carta-circular-de-rentas-internas-num-26-13-cc-ri-26-13"],
+      ["Hacienda · Boletín BI RI 26-02: IVU municipal del 1 % (mar. 2026)", "https://hacienda.pr.gov/publicaciones/boletin-informativo-de-rentas-internas-num-26-02-bi-ri-26-02"],
+      ["Hacienda · Cambios en la tasa del IVU, Ley 72-2015 (4 % sin IVU municipal)", "https://hacienda.pr.gov/sites/default/files/presentacion_webcast_ley_72-2015-cambio_en_la_tasa_del_ivu.pdf"],
+      ["Hacienda · Tasa reducida de 7 % para alimentos preparados", "https://hacienda.pr.gov/sobre-hacienda/sala-de-prensa-virtual/comunicados-de-prensa/entra-en-vigor-la-tasa-reducida-de-7-de-ivu-para-alimentos-preparados-en-establecimientos-en-cumplimiento-con-hacienda"],
+      ["Hacienda · Retención del 10 % en servicios prestados y relevo", "https://hacienda.pr.gov/comerciantes/patronos-y-agentes-retenedores/retencion-en-servicios-profesionales-y-o-prestados/que-es-el-certificado-de-relevo-de-retencion-y-como-se-solicita"],
+      ["Hacienda · Boletín BI RI 26-06: comprobantes de retención 2026 (nov. 2026)", "https://hacienda.pr.gov/publicaciones/boletin-informativo-de-rentas-internas-num-26-06-bi-ri-26-06"]
+    ],
+    "revisado": "2026-12-24"
   }
 ]

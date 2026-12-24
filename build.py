@@ -16,6 +16,7 @@ BASE = CFG["base_url"].rstrip("/")
 PAISES = json.loads((RAIZ / "data/paises.json").read_text())
 HERR = json.loads((RAIZ / "data/herramientas.json").read_text())
 HERR_M = {h["modo"]: h for h in HERR}
+pct = lambda v: f"{v:g}".replace(".", ",")  # 11.5 → «11,5»
 e = lambda s: html.escape(str(s), quote=True)
 HOY = datetime.date.today().isoformat()
 
@@ -67,7 +68,7 @@ def opciones(lista, defecto=None):
 
 def pagina_factura(p):
     ej = p["ejemplo"]
-    titulo = f"Generador de facturas {p['de']} gratis · {p['impuesto']} {p['tasas'][0][0]:g} % | {CFG['nombre']}"
+    titulo = f"Generador de facturas {p['de']} gratis · {p['impuesto']} {pct(p['tasas'][0][0])} % | {CFG['nombre']}"
     desc = f"Crea una factura {p['de']} con {p['impuesto']}" + (" y retenciones" if len(p["retenciones"]) > 1 else "") + f" calculados al momento. Gratis, sin registro y en {p['moneda']}."
     alternos = "\n".join(f'<link rel="alternate" hreflang="{HREFLANG[q["slug"]]}" href="{BASE}/factura/{q["slug"]}.html">' for q in PAISES)
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -334,7 +335,7 @@ def pagina_inicio():
     desc = "Crea facturas gratis con los impuestos de tu país: IVA, IGV, ITBMS o ITBIS y las retenciones de cada sitio. España, México, Argentina, Colombia, Chile, Perú y más."
     h = cabeza(titulo, desc, "", 0).replace("{SELECTOR}", "")
     herr = "".join(f'<a href="{x["ruta"]}"><b>{e(x["nombre"])}</b><span>{e(x["resumen"])}</span></a>' for x in HERR)
-    tarjetas = "".join(f'<a href="factura/{p["slug"]}.html"><b>{e(p["nombre"])}</b><span>{e(p["impuesto"])} {p["tasas"][0][0]:g} % · {e(p["moneda"])}</span></a>' for p in PAISES)
+    tarjetas = "".join(f'<a href="factura/{p["slug"]}.html"><b>{e(p["nombre"])}</b><span>{e(p["impuesto"])} {pct(p["tasas"][0][0])} % · {e(p["moneda"])}</span></a>' for p in PAISES)
     h += f"""
 <section class="band"><div class="wrap">
   <h1>Facturas gratis con los impuestos de tu país</h1>

@@ -15,15 +15,15 @@
       "objetivo": "Factura en Nicaragua (IVA)",
       "prioridad": 3,
       "estado": "pendiente",
-      "notas": "Comprobar tasa y retenciones en la DGI."
+      "notas": "Comprobar tasa y retenciones en la DGI. 2026-12-24: la Gaceta 61 de 09/04/2026 (Ley 1279) reforma la Ley 822, pero no hay fuente oficial de 2026 con la tasa del IVA ni las retenciones; las FAQ de la DGI no tienen fecha."
     },
     {
       "id": "pais-puerto-rico",
       "tipo": "pais",
       "objetivo": "Factura en Puerto Rico (IVU)",
       "prioridad": 3,
-      "estado": "pendiente",
-      "notas": "IVU estatal + municipal; moneda USD."
+      "estado": "hecho",
+      "notas": "IVU 11,5 % (10,5 + 1), 4 % B2B y profesionales designados, 7 % alimentos preparados; retención 10 % (Sección 1062.03). Fuentes de Hacienda de 2026. Vigilar la reforma contributiva en debate (dic. 2026) que propone bajar el IVU al 10 %."
     },
     {
       "id": "pais-venezuela",
@@ -31,7 +31,7 @@
       "objetivo": "Factura en Venezuela (IVA)",
       "prioridad": 4,
       "estado": "pendiente",
-      "notas": "Datos muy cambiantes (IGTF, moneda). Solo con fuente oficial del SENIAT de este año."
+      "notas": "Datos muy cambiantes (IGTF, moneda). Solo con fuente oficial del SENIAT de este año. 2026-12-24: no se encontró publicación del SENIAT de 2026 con IVA ni IGTF."
     },
     {
       "id": "herr-presupuesto",
